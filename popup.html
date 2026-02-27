@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramadan Mode</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Language toggle -->
+  <div class="lang-toggle">
+    <button id="langBtn" class="lang-btn" title="عربي / Français">
+      <span class="lang-icon">🌐</span>
+      <span id="langText">عربي</span>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="crescent-container">
+      <div class="crescent">☪</div>
+    </div>
+    <h1 class="title" data-fr="Ramadan Moubarak" data-ar="رمضان مبارك">Ramadan Moubarak</h1>
+    <div class="hijri-date" id="hijriDate"></div>
+    <div class="ramadan-counter" id="ramadanCounter"></div>
+  </header>
+
+  <!-- Navigation tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="prayer" data-fr="Prières" data-ar="الصلاة">Prières</button>
+    <button class="tab" data-tab="quran" data-fr="Coran" data-ar="القرآن">Coran</button>
+    <button class="tab" data-tab="hadith" data-fr="Hadith" data-ar="الحديث">Hadith</button>
+    <button class="tab" data-tab="azkar" data-fr="Adhkar" data-ar="الأذكار">Adhkar</button>
+    <button class="tab" data-tab="settings" data-fr="Réglages" data-ar="الإعدادات">⚙</button>
+  </nav>
+
+  <!-- Prayer Times Section -->
+  <section class="content active" id="prayer">
+    <div class="next-prayer-card" id="nextPrayerCard">
+      <div class="next-prayer-label" data-fr="Prochaine prière" data-ar="الصلاة القادمة">Prochaine prière</div>
+      <div class="next-prayer-name" id="nextPrayerName">--</div>
+      <div class="next-prayer-time" id="nextPrayerTime">--:--</div>
+      <div class="countdown" id="countdown">--:--:--</div>
+    </div>
+
+    <div class="prayer-list" id="prayerList">
+      <div class="prayer-item" data-prayer="Fajr">
+        <div class="prayer-icon">🌅</div>
+        <div class="prayer-info">
+          <span class="prayer-name" data-fr="Fajr" data-ar="الفجر">Fajr</span>
+        </div>
+        <span class="prayer-time" id="fajrTime">--:--</span>
+      </div>
+      <div class="prayer-item" data-prayer="Sunrise">
+        <div class="prayer-icon">☀️</div>
+        <div class="prayer-info">
+          <span class="prayer-name" data-fr="Lever du soleil" data-ar="الشروق">Lever du soleil</span>
+        </div>
+        <span class="prayer-time" id="sunriseTime">--:--</span>
+      </div>
+      <div class="prayer-item" data-prayer="Dhuhr">
+        <div class="prayer-icon">🌞</div>
+        <div class="prayer-info">
+          <span class="prayer-name" data-fr="Dhuhr" data-ar="الظهر">Dhuhr</span>
+        </div>
+        <span class="prayer-time" id="dhuhrTime">--:--</span>
+      </div>
+      <div class="prayer-item" data-prayer="Asr">
+        <div class="prayer-icon">🌤️</div>
+        <div class="prayer-info">
+          <span class="prayer-name" data-fr="Asr" data-ar="العصر">Asr</span>
+        </div>
+        <span class="prayer-time" id="asrTime">--:--</span>
+      </div>
+      <div class="prayer-item" data-prayer="Maghrib">
+        <div class="prayer-icon">🌅</div>
+        <div class="prayer-info">
+          <span class="prayer-name" data-fr="Maghrib" data-ar="المغرب">Maghrib</span>
+          <span class="iftar-badge" data-fr="Iftar 🍽️" data-ar="إفطار 🍽️">Iftar 🍽️</span>
+        </div>
+        <span class="prayer-time" id="maghribTime">--:--</span>
+      </div>
+      <div class="prayer-item" data-prayer="Isha">
+        <div class="prayer-icon">🌙</div>
+        <div class="prayer-info">
+          <span class="prayer-name" data-fr="Isha" data-ar="العشاء">Isha</span>
+        </div>
+        <span class="prayer-time" id="ishaTime">--:--</span>
+      </div>
+    </div>
+
+    <div class="suhoor-iftar-card">
+      <div class="si-item">
+        <div class="si-icon">🌙</div>
+        <div class="si-label" data-fr="Suhoor avant" data-ar="السحور قبل">Suhoor avant</div>
+        <div class="si-time" id="suhoorTime">--:--</div>
+      </div>
+      <div class="si-divider"></div>
+      <div class="si-item">
+        <div class="si-icon">🍽️</div>
+        <div class="si-label" data-fr="Iftar à" data-ar="الإفطار">Iftar à</div>
+        <div class="si-time" id="iftarTime">--:--</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quran Section -->
+  <section class="content" id="quran">
+    <div class="quran-card">
+      <div class="quran-header">
+        <span class="bismillah">﷽</span>
+        <h3 data-fr="Verset du jour" data-ar="آية اليوم">Verset du jour</h3>
+      </div>
+      <div class="quran-arabic" id="quranArabic">
+        <div class="loader"></div>
+      </div>
+      <div class="quran-translation" id="quranTranslation"></div>
+      <div class="quran-ref" id="quranRef"></div>
+      <div class="card-actions">
+        <button class="refresh-btn" id="newAyah" data-fr="Nouveau verset" data-ar="آية جديدة">
+          <span>↻</span> Nouveau verset
+        </button>
+        <button class="share-btn" id="shareAyah" data-fr="Copier" data-ar="نسخ">
+          <span>📋</span> Copier
+        </button>
+      </div>
+    </div>
+
+    <div class="quran-card surah-card">
+      <h3 data-fr="Écouter le Coran" data-ar="استمع للقرآن">Écouter le Coran</h3>
+      <select id="surahSelect" class="surah-select">
+        <option value="" data-fr="Choisir une sourate..." data-ar="اختر سورة...">Choisir une sourate...</option>
+      </select>
+      <div class="player-container" id="playerContainer" style="display:none;">
+        <div class="player-info">
+          <span class="player-surah-name" id="playerSurahName"></span>
+          <span class="player-ayah-num" id="playerAyahNum"></span>
+        </div>
+        <div class="player-ayah-text" id="playerAyahText"></div>
+        <audio id="quranAudio" class="quran-audio"></audio>
+        <div class="player-controls">
+          <button class="player-btn" id="playerPrev" title="Précédent">⏮</button>
+          <button class="player-btn player-btn-main" id="playerPlay" title="Play/Pause">▶</button>
+          <button class="player-btn" id="playerNext" title="Suivant">⏭</button>
+        </div>
+        <div class="player-progress">
+          <div class="player-progress-bar" id="playerProgressBar"></div>
+        </div>
+        <div class="player-ayah-counter" id="playerAyahCounter"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hadith Section -->
+  <section class="content" id="hadith">
+    <div class="hadith-card">
+      <div class="hadith-ornament top">❋</div>
+      <div class="hadith-arabic" id="hadithArabic">
+        <div class="loader"></div>
+      </div>
+      <div class="hadith-translation" id="hadithTranslation"></div>
+      <div class="hadith-source" id="hadithSource"></div>
+      <div class="hadith-ornament bottom">❋</div>
+      <div class="card-actions">
+        <button class="refresh-btn" id="newHadith" data-fr="Nouveau hadith" data-ar="حديث جديد">
+          <span>↻</span> Nouveau hadith
+        </button>
+        <button class="share-btn" id="shareHadith" data-fr="Copier" data-ar="نسخ">
+          <span>📋</span> Copier
+        </button>
+      </div>
+    </div>
+
+    <div class="dua-card">
+      <h3 data-fr="Dou'a du jour" data-ar="دعاء اليوم">Dou'a du jour</h3>
+      <div class="dua-arabic" id="duaArabic"></div>
+      <div class="dua-translation" id="duaTranslation"></div>
+    </div>
+  </section>
+
+  <!-- Azkar Section -->
+  <section class="content" id="azkar">
+    <div class="azkar-header">
+      <h3 data-fr="Compteur de Dhikr" data-ar="عداد الذكر">Compteur de Dhikr</h3>
+    </div>
+
+    <div class="dhikr-counter">
+      <div class="dhikr-display" id="dhikrCount">0</div>
+      <div class="dhikr-target" id="dhikrTarget">/ 33</div>
+      <button class="dhikr-btn" id="dhikrBtn">
+        <span class="dhikr-btn-text">سبحان الله</span>
+      </button>
+      <div class="dhikr-selector">
+        <button class="dhikr-type active" data-dhikr="سبحان الله" data-fr="SubhanAllah" data-ar="سبحان الله" data-target="33">سبحان الله</button>
+        <button class="dhikr-type" data-dhikr="الحمد لله" data-fr="Alhamdulillah" data-ar="الحمد لله" data-target="33">الحمد لله</button>
+        <button class="dhikr-type" data-dhikr="الله أكبر" data-fr="AllahouAkbar" data-ar="الله أكبر" data-target="34">الله أكبر</button>
+        <button class="dhikr-type" data-dhikr="لا إله إلا الله" data-fr="La ilaha illa Allah" data-ar="لا إله إلا الله" data-target="100">لا إله إلا الله</button>
+      </div>
+      <button class="reset-btn" id="resetDhikr" data-fr="Réinitialiser" data-ar="إعادة">↺</button>
+    </div>
+
+    <div class="azkar-list">
+      <div class="azkar-toggle">
+        <button class="azkar-tab active" id="morningAzkarTab" data-fr="Matin ☀️" data-ar="الصباح ☀️">Matin ☀️</button>
+        <button class="azkar-tab" id="eveningAzkarTab" data-fr="Soir 🌙" data-ar="المساء 🌙">Soir 🌙</button>
+      </div>
+      <div class="azkar-items" id="azkarList"></div>
+    </div>
+  </section>
+
+  <!-- Settings Section -->
+  <section class="content" id="settings">
+    <div class="settings-card">
+      <h3 data-fr="Réglages" data-ar="الإعدادات">Réglages</h3>
+
+      <div class="setting-item">
+        <label data-fr="Ville" data-ar="المدينة">Ville</label>
+        <div class="location-display">
+          <span id="cityDisplay" class="city-name">--</span>
+          <button id="refreshLocation" class="detect-btn" title="Détecter auto">📍</button>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label data-fr="Chercher une ville" data-ar="البحث عن مدينة">Chercher une ville</label>
+        <div class="city-search-group">
+          <input type="text" id="citySearch" placeholder="Ex: Casablanca, Paris..." class="setting-input" autocomplete="off">
+          <button id="citySearchBtn" class="detect-btn" title="Rechercher">🔍</button>
+        </div>
+      </div>
+      <div class="city-results" id="cityResults"></div>
+
+      <div class="setting-item">
+        <label data-fr="Méthode de calcul" data-ar="طريقة الحساب">Méthode de calcul</label>
+        <select id="calcMethod" class="setting-select">
+          <option value="2">ISNA</option>
+          <option value="3">Muslim World League</option>
+          <option value="4">Umm Al-Qura</option>
+          <option value="5" selected>Egyptian General Authority</option>
+          <option value="1">University of Islamic Sciences, Karachi</option>
+          <option value="12">Union des Organisations Islamiques de France</option>
+          <option value="14">Morocco (MIWFT)</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label data-fr="Adhan & Notifications" data-ar="الأذان والإشعارات">Adhan & Notifications</label>
+        <label class="toggle">
+          <input type="checkbox" id="notifToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item" id="volumeSection">
+        <label data-fr="Volume Adhan" data-ar="مستوى صوت الأذان">Volume Adhan</label>
+        <div class="volume-control">
+          <span class="volume-icon">🔊</span>
+          <input type="range" id="adhanVolume" min="0" max="100" value="80" class="volume-slider">
+          <span class="volume-value" id="volumeValue">80%</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label data-fr="Tester l'Adhan" data-ar="تجربة الأذان">Tester l'Adhan</label>
+        <button class="test-adhan-btn" id="testAdhan" data-fr="▶ Écouter" data-ar="▶ استمع">▶ Écouter</button>
+      </div>
+
+      <div class="setting-item">
+        <label data-fr="Thème" data-ar="المظهر">Thème</label>
+        <div class="theme-selector">
+          <button class="theme-btn active" data-theme="midnight" title="Midnight">🌙</button>
+          <button class="theme-btn" data-theme="ocean" title="Ocean">🌊</button>
+          <button class="theme-btn" data-theme="desert" title="Desert">🏜️</button>
+          <button class="theme-btn" data-theme="emerald" title="Emerald">💚</button>
+        </div>
+      </div>
+
+      <button class="save-btn" id="saveSettings" data-fr="Sauvegarder" data-ar="حفظ">Sauvegarder</button>
+    </div>
+
+    <div class="about-card">
+      <p data-fr="Ramadan Mode v1.0" data-ar="وضع رمضان v1.0">Ramadan Mode v1.0</p>
+      <p class="about-sub" data-fr="Qu'Allah accepte vos bonnes actions" data-ar="تقبل الله منا ومنكم">Qu'Allah accepte vos bonnes actions</p>
+    </div>
+  </section>
+
+  <!-- Adhan Overlay -->
+  <div class="adhan-overlay" id="adhanOverlay">
+    <div class="adhan-particles" id="adhanParticles"></div>
+    <div class="adhan-content">
+      <div class="adhan-mosque">🕌</div>
+      <div class="adhan-crescent">☪</div>
+      <div class="adhan-title" id="adhanTitle">الله أكبر</div>
+      <div class="adhan-prayer-name" id="adhanPrayerName">المغرب</div>
+      <div class="adhan-prayer-time" id="adhanPrayerTime">18:45</div>
+      <div class="adhan-dua" id="adhanDua">حي على الصلاة</div>
+      <button class="adhan-stop-btn" id="adhanStopBtn">
+        <span class="adhan-stop-icon">⏹</span>
+        <span data-fr="Arrêter l'Adhan" data-ar="إيقاف الأذان">Arrêter l'Adhan</span>
+      </button>
+      <div class="adhan-wave">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
